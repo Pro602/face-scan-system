@@ -489,6 +489,7 @@ if(video.srcObject){
 
   try{
 
+    const eventId = crypto.randomUUID()
     // save attendance
     await fetch(API_URL,{
       method:"POST",
@@ -496,6 +497,7 @@ if(video.srcObject){
       headers:{ "Content-Type":"application/json" },
       body:JSON.stringify({
         action:"attendance",
+        eventId:eventId,
         studentId:user.studentId,
         name:user.name,
         department:user.class,
@@ -508,6 +510,7 @@ if(video.srcObject){
     // save image
     const params = new URLSearchParams()
     params.append("action","uploadImage")
+    params.append("eventId",eventId)
     params.append("studentId",user.studentId)
     params.append("image",imageBase64)
 
